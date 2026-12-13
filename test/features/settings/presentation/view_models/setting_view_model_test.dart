@@ -7,7 +7,6 @@ import 'package:ibge_cnae/src/features/settings/presentation/view_models/setting
 
 import 'package:ibge_cnae/src/common/services/storage_service.dart';
 import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
-import 'package:ibge_cnae/src/features/settings/data/data_sources/setting_data_source.dart';
 
 class MockStorageService extends Mock implements StorageService {}
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}

@@ -10,8 +10,6 @@ import '../../cnae_fixtures.dart';
 import 'package:ibge_cnae/src/common/services/connection_service.dart';
 import 'package:ibge_cnae/src/common/services/http_service.dart';
 import 'package:ibge_cnae/src/features/cnae/data/data_sources/cnae_data_source.dart';
-import 'package:ibge_cnae/src/features/cnae/domain/repositories/cnae_repository.dart';
-import 'package:ibge_cnae/src/features/cnae/domain/use_cases/use_cases.dart';
 
 class MockConnectionService extends Mock implements ConnectionService {}
 class MockHttpService extends Mock implements HttpService {}
