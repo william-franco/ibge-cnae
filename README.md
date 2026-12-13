@@ -53,8 +53,7 @@ flowchart TB
 | shared_preferences | ^2.5.6 |
 | url_launcher | ^6.3.3 |
 | flutter_lints | ^6.0.0 |
-| build_runner | ^2.16.2 |
-| mockito | ^5.8.1 |
+| mocktail | ^1.0.4 |
 | Gradle | 9.5.0 |
 | Android Gradle Plugin | 9.3.1 |
 | Kotlin | 2.4.20 |
@@ -103,8 +102,6 @@ Base URL: `https://servicodados.ibge.gov.br/api/v2/cnae`
 | Detalhe | `GET /classes/{id}` |
 
 ## Coverage
-
-dart run build_runner build
 
 flutter test --coverage
 

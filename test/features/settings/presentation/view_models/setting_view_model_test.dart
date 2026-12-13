@@ -1,11 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:ibge_cnae/src/common/patterns/result_pattern.dart';
 import 'package:ibge_cnae/src/features/settings/data/data.dart';
 import 'package:ibge_cnae/src/features/settings/domain/domain.dart';
 import 'package:ibge_cnae/src/features/settings/presentation/view_models/setting_view_model.dart';
 
-import '../../settings_mocks.mocks.dart';
+import 'package:ibge_cnae/src/common/services/storage_service.dart';
+import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
+import 'package:ibge_cnae/src/features/settings/data/data_sources/setting_data_source.dart';
+
+class MockStorageService extends Mock implements StorageService {}
+class MockUrlLauncherService extends Mock implements UrlLauncherService {}
+class MockSettingDataSource extends Mock implements SettingDataSource {}
+class MockSettingRepository extends Mock implements SettingRepository {}
+class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
+
 
 void main() {
   group('SettingViewModelImpl', () {
@@ -15,20 +27,21 @@ void main() {
     late SettingViewModelImpl viewModel;
 
     setUpAll(() {
-      provideDummy<SettingResult>(
+      registerFallbackValue(Uri.parse('https://example.com'));
+      registerFallbackValue(
         SuccessResult<SettingModel, SettingException>(
           value: SettingModel(isDarkTheme: false),
         ),
       );
-      provideDummy<SettingResult>(
+      registerFallbackValue(
         const ErrorResult<SettingModel, SettingException>(
           error: SettingException('dummy'),
         ),
       );
-      provideDummy<SettingUpdateResult>(
+      registerFallbackValue(
         const SuccessResult<void, SettingException>(value: null),
       );
-      provideDummy<SettingUpdateResult>(
+      registerFallbackValue(
         const ErrorResult<void, SettingException>(
           error: SettingException('dummy'),
         ),
@@ -53,7 +66,7 @@ void main() {
     });
 
     test('getTheme updates model on success', () async {
-      when(mockReadThemeUseCase.call()).thenAnswer(
+      when(() => mockReadThemeUseCase.call()).thenAnswer(
         (_) async => SuccessResult(value: SettingModel(isDarkTheme: true)),
       );
 
@@ -63,7 +76,7 @@ void main() {
     });
 
     test('changeTheme updates model on success', () async {
-      when(mockUpdateThemeUseCase.call(isDarkTheme: anyNamed('isDarkTheme')))
+      when(() => mockUpdateThemeUseCase.call(isDarkTheme: any(named: 'isDarkTheme')))
           .thenAnswer((_) async => const SuccessResult(value: null));
 
       await viewModel.changeTheme(isDarkTheme: true);
@@ -73,12 +86,12 @@ void main() {
 
     test('openUrl delegates to use case', () async {
       final url = Uri.parse('https://github.com/william-franco');
-      when(mockOpenUrlUseCase.call(url: anyNamed('url')))
+      when(() => mockOpenUrlUseCase.call(url: any(named: 'url')))
           .thenAnswer((_) async {});
 
       await viewModel.openUrl(url: url);
 
-      verify(mockOpenUrlUseCase.call(url: url)).called(1);
+      verify(() => mockOpenUrlUseCase.call(url: url)).called(1);
     });
   });
 }

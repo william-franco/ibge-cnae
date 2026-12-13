@@ -1,12 +1,16 @@
-import 'package:mockito/mockito.dart';
 import 'package:ibge_cnae/src/common/patterns/result_pattern.dart';
 import 'package:ibge_cnae/src/features/cnae/data/models/models.dart';
 import 'package:ibge_cnae/src/features/cnae/domain/domain.dart';
+import 'package:mocktail/mocktail.dart';
 
 void registerDummies() {
   const error = CnaeException('dummy');
-  provideDummy<CnaeListResult>(const ErrorResult(error: error));
-  provideDummy<CnaeClasseResult>(const ErrorResult(error: error));
+  registerFallbackValue(
+    const ErrorResult<List<CnaeItemEntity>, CnaeException>(error: error),
+  );
+  registerFallbackValue(
+    const ErrorResult<CnaeClasseEntity, CnaeException>(error: error),
+  );
 }
 
 Map<String, dynamic> cnaeItemJson({

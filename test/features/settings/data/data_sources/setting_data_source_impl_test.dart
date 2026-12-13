@@ -1,9 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:ibge_cnae/src/common/patterns/result_pattern.dart';
 import 'package:ibge_cnae/src/features/settings/data/data.dart';
 
-import '../../settings_mocks.mocks.dart';
+import 'package:ibge_cnae/src/common/services/storage_service.dart';
+import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
+import 'package:ibge_cnae/src/features/settings/data/data_sources/setting_data_source.dart';
+import 'package:ibge_cnae/src/features/settings/domain/domain.dart';
+
+class MockStorageService extends Mock implements StorageService {}
+class MockUrlLauncherService extends Mock implements UrlLauncherService {}
+class MockSettingDataSource extends Mock implements SettingDataSource {}
+class MockSettingRepository extends Mock implements SettingRepository {}
+class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
+
+
 
 void main() {
   group('SettingDataSourceImpl', () {
@@ -16,7 +29,7 @@ void main() {
     });
 
     test('returns SuccessResult when storage read succeeds', () async {
-      when(mockStorageService.getBoolValue(key: anyNamed('key')))
+      when(() => mockStorageService.getBoolValue(key: any(named: 'key')))
           .thenAnswer((_) async => true);
 
       final result = await dataSource.readTheme();
@@ -31,7 +44,7 @@ void main() {
     });
 
     test('returns ErrorResult when storage read throws', () async {
-      when(mockStorageService.getBoolValue(key: anyNamed('key')))
+      when(() => mockStorageService.getBoolValue(key: any(named: 'key')))
           .thenThrow(Exception('storage error'));
 
       final result = await dataSource.readTheme();
@@ -41,9 +54,9 @@ void main() {
 
     test('returns SuccessResult when storage write succeeds', () async {
       when(
-        mockStorageService.setBoolValue(
-          key: anyNamed('key'),
-          value: anyNamed('value'),
+        () => mockStorageService.setBoolValue(
+          key: any(named: 'key'),
+          value: any(named: 'value'),
         ),
       ).thenAnswer((_) async {});
 
@@ -54,9 +67,9 @@ void main() {
 
     test('returns ErrorResult when storage write throws', () async {
       when(
-        mockStorageService.setBoolValue(
-          key: anyNamed('key'),
-          value: anyNamed('value'),
+        () => mockStorageService.setBoolValue(
+          key: any(named: 'key'),
+          value: any(named: 'value'),
         ),
       ).thenThrow(Exception('storage error'));
 
