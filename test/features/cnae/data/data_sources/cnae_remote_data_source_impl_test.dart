@@ -13,15 +13,23 @@ import 'package:ibge_cnae/src/features/cnae/domain/repositories/cnae_repository.
 import 'package:ibge_cnae/src/features/cnae/domain/use_cases/use_cases.dart';
 
 class MockConnectionService extends Mock implements ConnectionService {}
-class MockHttpService extends Mock implements HttpService {}
-class MockCnaeDataSource extends Mock implements CnaeDataSource {}
-class MockCnaeRepository extends Mock implements CnaeRepository {}
-class MockListSecoesUseCase extends Mock implements ListSecoesUseCase {}
-class MockListDivisoesUseCase extends Mock implements ListDivisoesUseCase {}
-class MockListGruposUseCase extends Mock implements ListGruposUseCase {}
-class MockListClassesUseCase extends Mock implements ListClassesUseCase {}
-class MockGetClasseDetailUseCase extends Mock implements GetClasseDetailUseCase {}
 
+class MockHttpService extends Mock implements HttpService {}
+
+class MockCnaeDataSource extends Mock implements CnaeDataSource {}
+
+class MockCnaeRepository extends Mock implements CnaeRepository {}
+
+class MockListSecoesUseCase extends Mock implements ListSecoesUseCase {}
+
+class MockListDivisoesUseCase extends Mock implements ListDivisoesUseCase {}
+
+class MockListGruposUseCase extends Mock implements ListGruposUseCase {}
+
+class MockListClassesUseCase extends Mock implements ListClassesUseCase {}
+
+class MockGetClasseDetailUseCase extends Mock
+    implements GetClasseDetailUseCase {}
 
 void main() {
   setUpAll(registerDummies);
@@ -37,14 +45,13 @@ void main() {
       connectionService: mockConnectionService,
       httpService: mockHttpService,
     );
-    when(() => mockConnectionService.checkConnection()).thenAnswer((_) async {});
+    when(() => mockConnectionService.checkConnection())
+        .thenAnswer((_) async {});
     when(() => mockConnectionService.isConnected).thenReturn(true);
   });
 
   void stubGet(int? statusCode, dynamic data) {
-    when(
-      () => mockHttpService.getData(path: any(named: 'path')),
-    ).thenAnswer(
+    when(() => mockHttpService.getData(path: any(named: 'path'))).thenAnswer(
       (_) async => (statusCode: statusCode, data: data, error: null),
     );
   }

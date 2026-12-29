@@ -10,13 +10,18 @@ import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
 import 'package:ibge_cnae/src/features/settings/domain/domain.dart';
 
 class MockStorageService extends Mock implements StorageService {}
-class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-class MockSettingDataSource extends Mock implements SettingDataSource {}
-class MockSettingRepository extends Mock implements SettingRepository {}
-class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
-class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
-class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
 
+class MockUrlLauncherService extends Mock implements UrlLauncherService {}
+
+class MockSettingDataSource extends Mock implements SettingDataSource {}
+
+class MockSettingRepository extends Mock implements SettingRepository {}
+
+class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
+class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
+class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
 
 void main() {
   setUpAll(registerSettingsDummies);
@@ -48,7 +53,8 @@ void main() {
 
     test('openUrl delegates to url launcher', () async {
       final url = Uri.parse('https://github.com/william-franco');
-      when(() => mockUrlLauncherService.openUrl(url: url)).thenAnswer((_) async {});
+      when(() => mockUrlLauncherService.openUrl(url: url))
+          .thenAnswer((_) async {});
 
       await repository.openUrl(url: url);
 

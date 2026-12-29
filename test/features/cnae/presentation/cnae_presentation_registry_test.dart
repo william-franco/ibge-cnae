@@ -20,9 +20,7 @@ void main() {
 
     final second = registry.listViewModel(
       key: 'secoes',
-      load: () async => const ErrorResult(
-        error: CnaeException('unused'),
-      ),
+      load: () async => const ErrorResult(error: CnaeException('unused')),
     );
 
     expect(identical(first, second), isTrue);

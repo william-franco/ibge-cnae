@@ -9,14 +9,18 @@ import 'package:ibge_cnae/src/common/services/storage_service.dart';
 import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
 
 class MockStorageService extends Mock implements StorageService {}
+
 class MockUrlLauncherService extends Mock implements UrlLauncherService {}
+
 class MockSettingDataSource extends Mock implements SettingDataSource {}
+
 class MockSettingRepository extends Mock implements SettingRepository {}
+
 class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
 class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
 class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
-
-
 
 void main() {
   group('SettingViewModelImpl', () {
@@ -75,8 +79,10 @@ void main() {
     });
 
     test('changeTheme updates model on success', () async {
-      when(() => mockUpdateThemeUseCase.call(isDarkTheme: any(named: 'isDarkTheme')))
-          .thenAnswer((_) async => const SuccessResult(value: null));
+      when(
+        () =>
+            mockUpdateThemeUseCase.call(isDarkTheme: any(named: 'isDarkTheme')),
+      ).thenAnswer((_) async => const SuccessResult(value: null));
 
       await viewModel.changeTheme(isDarkTheme: true);
 

@@ -12,20 +12,17 @@ void main() {
     await app.main();
     await tester.pumpAndSettle(const Duration(seconds: 20));
 
-    final hasHomeTitle =
-        find.text('Seções CNAE').evaluate().isNotEmpty;
-    final hasError =
-        find.textContaining('Não foi possível carregar').evaluate().isNotEmpty;
-    final hasProgress =
-        find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
-    final hasListItem = find
-        .byType(ListTile)
+    final hasHomeTitle = find.text('Seções CNAE').evaluate().isNotEmpty;
+    final hasError = find
+        .textContaining('Não foi possível carregar')
         .evaluate()
         .isNotEmpty;
+    final hasProgress = find
+        .byType(CircularProgressIndicator)
+        .evaluate()
+        .isNotEmpty;
+    final hasListItem = find.byType(ListTile).evaluate().isNotEmpty;
 
-    expect(
-      hasHomeTitle || hasError || hasProgress || hasListItem,
-      isTrue,
-    );
+    expect(hasHomeTitle || hasError || hasProgress || hasListItem, isTrue);
   });
 }

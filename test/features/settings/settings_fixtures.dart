@@ -5,8 +5,16 @@ import 'package:mocktail/mocktail.dart';
 
 void registerSettingsDummies() {
   const error = SettingException('dummy');
-  registerFallbackValue(const ErrorResult<SettingEntity, SettingException>(error: error));
-  registerFallbackValue(const ErrorResult<void, SettingException>(error: error));
-  registerFallbackValue(const ErrorResult<SettingModel, SettingException>(error: error));
-  registerFallbackValue(const ErrorResult<void, SettingException>(error: error));
+  registerFallbackValue(
+    const ErrorResult<SettingEntity, SettingException>(error: error),
+  );
+  registerFallbackValue(
+    const ErrorResult<void, SettingException>(error: error),
+  );
+  registerFallbackValue(
+    const ErrorResult<SettingModel, SettingException>(error: error),
+  );
+  registerFallbackValue(
+    const ErrorResult<void, SettingException>(error: error),
+  );
 }

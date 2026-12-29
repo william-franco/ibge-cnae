@@ -10,13 +10,18 @@ import 'package:ibge_cnae/src/common/services/storage_service.dart';
 import 'package:ibge_cnae/src/common/services/url_launcher_service.dart';
 
 class MockStorageService extends Mock implements StorageService {}
-class MockUrlLauncherService extends Mock implements UrlLauncherService {}
-class MockSettingDataSource extends Mock implements SettingDataSource {}
-class MockSettingRepository extends Mock implements SettingRepository {}
-class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
-class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
-class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
 
+class MockUrlLauncherService extends Mock implements UrlLauncherService {}
+
+class MockSettingDataSource extends Mock implements SettingDataSource {}
+
+class MockSettingRepository extends Mock implements SettingRepository {}
+
+class MockReadThemeUseCase extends Mock implements ReadThemeUseCase {}
+
+class MockUpdateThemeUseCase extends Mock implements UpdateThemeUseCase {}
+
+class MockOpenUrlUseCase extends Mock implements OpenUrlUseCase {}
 
 void main() {
   setUpAll(registerSettingsDummies);
@@ -43,7 +48,8 @@ void main() {
   group('UpdateThemeUseCase', () {
     test('delegates to repository', () async {
       when(
-        () => mockRepository.updateTheme(isDarkTheme: any(named: 'isDarkTheme')),
+        () =>
+            mockRepository.updateTheme(isDarkTheme: any(named: 'isDarkTheme')),
       ).thenAnswer((_) async => const SuccessResult(value: null));
       final useCase = UpdateThemeUseCaseImpl(settingRepository: mockRepository);
 
